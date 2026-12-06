@@ -4,54 +4,60 @@
  */
 package UTIL;
 
+import java.math.BigInteger;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
 /**
  *
- * @author Usuario
+ * @author James Rios
  */
-public class Proceso {
-    private static lectura leer = new lectura();
-    public static void factorial(){
-        System.out.println("****FACTORIAL****");
-        int fact = 0, num;
-        System.out.println("Ingresa un número: ");
-        num = leer.entero();
-        for (int i = 1; i < fact; i++) {
-            
+public final class Proceso {
+
+    private Proceso() {
+    }
+
+    /** Factorial con BigInteger: 25! ya no cabe en un long. */
+    public static BigInteger factorial(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("El factorial no está definido para números negativos.");
         }
-        System.out.println("Resultado: ");
-        String fac = null;
-        System.out.println(">" + num + "!=" + fac);
-    }
-    public static void mayordeEdad(){
-        System.out.println("****MAYOR DE EDAD****");
-        int edad; 
-        System.out.println("EDAD: ");
-        edad = leer.entero();
-        System.out.println("RESULTADO: ");
-        if (edad>=18) {
-            System.out.println("Mayor de edad: ");
-        } else if (edad>=0){
-            System.out.println("Menor de edad: ");
-        }else{
-            System.out.println("Edad no válida: ");
-           }
-    }
-    public static void parImpar(){
-        System.out.println("****PAR - IMPAR****");
-        int num;
-        System.out.println("Número: ");
-        num = leer.entero();
-        System.out.println("RESULTADO: ");
-        if (num%2==0) {
-            System.out.println("PAR: ");
-        } else {
-            System.out.println("IMPAR: ");
+        BigInteger resultado = BigInteger.ONE;
+        for (int i = 2; i <= n; i++) {
+            resultado = resultado.multiply(BigInteger.valueOf(i));
         }
+        return resultado;
     }
-    public static void Salir(){
-        System.out.println("SALIENDO DEL SISTEMA ..........");
+
+    public static boolean esMayorDeEdad(int edad) {
+        if (edad < 0 || edad > 120) {
+            throw new IllegalArgumentException("Edad no válida: debe estar entre 0 y 120.");
+        }
+        return edad >= 18;
     }
-   
-    
-    
+
+    public static boolean esPar(int numero) {
+        return numero % 2 == 0;
+    }
+
+    public static List<Integer> primerosPares(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("N no puede ser negativo.");
+        }
+        return IntStream.rangeClosed(1, n).map(i -> 2 * i).boxed().toList();
+    }
+
+    public static List<Integer> cuentaRegresiva(int desde) {
+        if (desde < 0) {
+            throw new IllegalArgumentException("N no puede ser negativo.");
+        }
+        return IntStream.iterate(desde, i -> i >= 0, i -> i - 1).boxed().toList();
+    }
+
+    public static double promedio(double[] valores) {
+        if (valores == null || valores.length == 0) {
+            throw new IllegalArgumentException("Se necesita al menos un número.");
+        }
+        return Arrays.stream(valores).average().orElseThrow();
+    }
 }
