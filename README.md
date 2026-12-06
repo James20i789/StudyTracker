@@ -29,6 +29,7 @@ Paquete	Responsabilidad
 Model	Entidades del negocio (Cliente, PaqueteTuristico, Venta, DetalleVenta) y repositorios que gestionan sus datos.
 UTIL	Herramientas reutilizables: lectura por consola, validaciones, seguridad, persistencia y procesos auxiliares.
 VISTACONTROL	Punto de entrada, menús y controladores que conectan al usuario con el modelo.
+
 📁 Estructura del proyecto
 src/
 ├── Model/
