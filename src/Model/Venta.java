@@ -32,4 +32,4 @@ public record Venta(String numero, LocalDateTime fecha, String dniCliente, List<
     public BigDecimal total() {
         return detalles.stream().map(DetalleVenta::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-}
+}   
